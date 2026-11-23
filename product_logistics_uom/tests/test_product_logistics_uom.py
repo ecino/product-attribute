@@ -4,14 +4,13 @@
 
 from unittest.mock import patch
 
-from odoo.tests.common import TransactionCase
+from odoo.addons.base.tests.common import BaseCommon
 
 
-class TestProductLogisticsUom(TransactionCase):
+class TestProductLogisticsUom(BaseCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
         cls.product = cls.env["product.product"].create(
             {
                 "name": "Test Product",
@@ -160,17 +159,3 @@ class TestProductLogisticsUom(TransactionCase):
         )
         product_template.write({"weight": 12.0, "volume_uom_id": self.weigh_uom_kg.id})
         self.assertEqual(product_template.product_variant_ids.product_weight, 12.0)
-
-    # def test_inverse_product_length_single_variant(self):
-    #     # Línea 81: Al cambiar el volumen en el template, se actualiza en la variante
-    #     self.env["ir.config_parameter"].set_param(
-    #         "product_default_length_uom_id", str(self.length_uom.id)
-    #     )
-    #     product_template = self.product_template
-    #     product_template.product_variant_ids.write(
-    #         {"volume": 5.0, "volume_uom_id": self.length_uom.id}
-    #     )
-    #     product_template.write(
-    #         {"volume": 12.0, "volume_uom_id": self.length_uom.id}
-    #     )
-    #     self.assertEqual(product_template.product_variant_ids.product_volume, 12.0)
